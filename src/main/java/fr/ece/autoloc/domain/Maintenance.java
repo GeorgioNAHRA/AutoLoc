@@ -25,4 +25,7 @@ public class Maintenance {
     private LocalDate dateFin;
 
     private String description;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Vehicule vehicule;
 }

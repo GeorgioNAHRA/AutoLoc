@@ -29,4 +29,7 @@ public class Paiement {
 
     @Enumerated(EnumType.STRING)
     private ModePaiement modePaiement;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Contrat contrat;
 }

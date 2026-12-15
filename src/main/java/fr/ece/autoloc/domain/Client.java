@@ -1,6 +1,8 @@
 package fr.ece.autoloc.domain;
 
 import jakarta.persistence.*;
+import java.util.List;
+import java.util.ArrayList;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -31,4 +33,7 @@ public class Client {
     private String numPermis;
 
     private LocalDate dateInscription;
+
+    @OneToMany(mappedBy = "client", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
+    private List<Reservation> reservations = new ArrayList<>();
 }

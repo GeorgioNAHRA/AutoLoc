@@ -1,6 +1,8 @@
 package fr.ece.autoloc.domain;
 
 import jakarta.persistence.*;
+import java.util.List;
+import java.util.ArrayList;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -28,4 +30,21 @@ public class Contrat {
     private BigDecimal montantTotal;
 
     private boolean valide;
+
+    @OneToMany(mappedBy = "contrat", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Paiement> paiements = new ArrayList<>();
+
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "reservation_id", unique = true)
+    private Reservation reservation;
+
+    public void addPayment(Paiement payment) {
+        paiements.add(payment);
+        payment.setContrat(this);
+    }
+
+    public void removePayment(Paiement payment) {
+        paiements.remove(payment);
+        payment.setContrat(null);
+    }
 }
